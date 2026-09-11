@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>CyberSafe Africa — Joyce Mwangi</title>
+<meta name="description" content="Practical cybersecurity guides, digital scam alerts and privacy tips for everyday Kenyans. By Joyce Mwangi, Nairobi."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#060B22;--navy2:#0A0F2E;
+  --teal:#00D4C8;--teal2:#00FFE7;
+  --white:#F0F4FF;--slate:#8892B0;
+  --gold:#FFD166;--purple:#A064FF;
+  --card:#0D1535;--card2:#111830;
+  --border:#1A2448;--border2:#243060;
+  --grad:linear-gradient(135deg,#00D4C8,#A064FF);
+  --grad2:linear-gradient(135deg,#A064FF,#00D4C8);
+}
+html{scroll-behavior:smooth}
+body{background:var(--navy);color:var(--white);font-family:'Inter',sans-serif;overflow-x:hidden}
+h1,h2,h3,h4,h5{font-family:'Space Grotesk',sans-serif;line-height:1.2}
+a{color:inherit;text-decoration:none}
+::selection{background:rgba(0,212,200,.3);color:var(--white)}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--navy)}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--teal)}
+
+#particle-canvas{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.4}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:1rem 5%;background:rgba(6,11,34,.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);transition:all .3s}
+nav.scrolled{padding:.7rem 5%;background:rgba(6,11,34,.97)}
+.nav-logo{font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:1.2rem;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.nav-links{display:flex;gap:2rem;align-items:center}
+.nav-links a{font-size:.85rem;font-weight:500;color:var(--slate);transition:color .2s}
+.nav-links a:hover{color:var(--white)}
+.nav-cta{background:var(--grad);color:#fff!important;padding:.5rem 1.3rem;border-radius:8px;font-weight:600!important;font-size:.85rem!important;box-shadow:0 0 20px rgba(0,212,200,.2);transition:box-shadow .2s,transform .2s}
+.nav-cta:hover{box-shadow:0 0 30px rgba(0,212,200,.4);transform:translateY(-1px)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hamburger span{width:22px;height:2px;background:var(--slate);border-radius:2px;transition:all .3s}
+.mobile-menu{display:none;position:fixed;top:60px;left:0;right:0;background:rgba(6,11,34,.98);border-bottom:1px solid var(--border);padding:1.5rem 5%;z-index:199;flex-direction:column;gap:1rem}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-size:1rem;font-weight:500;color:var(--slate);padding:.5rem 0;border-bottom:1px solid var(--border)}
+.mobile-menu a:last-child{border-bottom:none;color:var(--teal)}
+
+/* SECTIONS */
+.section-wrap{position:relative;z-index:1;padding:6rem 5%}
+.section-label{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--teal);letter-spacing:.12em;text-transform:uppercase;margin-bottom:.8rem;display:flex;align-items:center;gap:.6rem}
+.section-label::before{content:'//';opacity:.5}
+.section-title{font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:800;letter-spacing:-.03em;margin-bottom:.9rem}
+.section-sub{color:var(--slate);max-width:54ch;line-height:1.8;font-size:.95rem}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding:8rem 5% 5rem;position:relative;overflow:hidden;z-index:1}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;max-width:1200px;width:100%}
+.hero-badge{display:inline-flex;align-items:center;gap:.6rem;font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--teal);border:1px solid rgba(0,212,200,.3);padding:.4rem 1rem;border-radius:100px;margin-bottom:1.8rem;background:rgba(0,212,200,.05)}
+.hero-badge-dot{width:7px;height:7px;background:var(--teal);border-radius:50%;animation:ping 2s infinite}
+@keyframes ping{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.5}}
+.hero-title{font-size:clamp(2.8rem,6vw,4.5rem);font-weight:800;letter-spacing:-.04em;margin-bottom:1.5rem;line-height:1.05}
+.gradient-text{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:1.05rem;color:var(--slate);max-width:46ch;margin-bottom:2.5rem;line-height:1.8}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-primary{background:var(--grad);color:#fff;border:none;padding:.9rem 2rem;border-radius:10px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:.95rem;cursor:pointer;transition:transform .2s,box-shadow .2s;box-shadow:0 4px 24px rgba(0,212,200,.25)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(0,212,200,.4)}
+.btn-ghost{background:transparent;color:var(--white);padding:.9rem 2rem;border-radius:10px;border:1px solid var(--border2);font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.95rem;cursor:pointer;transition:border-color .2s,transform .2s}
+.btn-ghost:hover{border-color:var(--teal);transform:translateY(-2px)}
+
+/* TERMINAL */
+.terminal{background:rgba(13,21,53,.9);border:1px solid var(--border2);border-radius:16px;overflow:hidden;box-shadow:0 20px 80px rgba(0,0,0,.5),0 0 0 1px rgba(0,212,200,.05)}
+.terminal-bar{background:rgba(26,36,72,.8);padding:.75rem 1.2rem;display:flex;align-items:center;gap:.5rem;border-bottom:1px solid var(--border)}
+.dot{width:11px;height:11px;border-radius:50%}
+.dot-r{background:#FF5F57}.dot-y{background:#FEBC2E}.dot-g{background:#28C840}
+.terminal-title{margin:0 auto;font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--slate)}
+.terminal-body{padding:1.5rem;font-family:'JetBrains Mono',monospace;font-size:.8rem;line-height:2.2;min-height:220px}
+.t-line{display:flex;gap:.6rem}
+.t-prompt{color:var(--teal)}.t-path{color:var(--purple)}.t-cmd{color:var(--white)}
+.t-out{color:var(--slate);padding-left:1.4rem}
+.t-ok{color:#28C840}.t-warn{color:var(--gold)}.t-err{color:#FF5F57}
+.t-cursor{display:inline-block;width:8px;height:.95em;background:var(--teal);vertical-align:text-bottom;animation:blink 1s step-end infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* STATS */
+.stats-bar{background:rgba(13,21,53,.6);border-top:1px solid var(--border);border-bottom:1px solid var(--border);display:flex;justify-content:center;position:relative;z-index:1;backdrop-filter:blur(10px)}
+.stat-item{padding:2rem 3.5rem;text-align:center;border-right:1px solid var(--border);transition:background .2s}
+.stat-item:last-child{border-right:none}
+.stat-item:hover{background:rgba(0,212,200,.04)}
+.stat-num{font-family:'Space Grotesk',sans-serif;font-size:2.1rem;font-weight:800;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.stat-label{font-size:.75rem;color:var(--slate);margin-top:.25rem;letter-spacing:.03em}
+
+/* CARDS */
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;transition:transform .25s,border-color .25s,box-shadow .25s;position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at top right,rgba(0,212,200,.04),transparent 60%);pointer-events:none;transition:opacity .3s;opacity:0}
+.card:hover{transform:translateY(-4px);border-color:rgba(0,212,200,.4);box-shadow:0 12px 40px rgba(0,212,200,.08)}
+.card:hover::before{opacity:1}
+
+/* POSTS */
+.posts-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.post-card{padding:1.8rem;cursor:pointer}
+.post-card-featured{grid-column:span 2;display:grid;grid-template-columns:1fr 1fr;gap:1.8rem;align-items:start}
+.post-tag{display:inline-block;font-size:.68rem;font-weight:700;padding:.25rem .7rem;border-radius:6px;margin-bottom:1rem;text-transform:uppercase;letter-spacing:.07em}
+.tag-red{background:rgba(255,90,90,.12);color:#FF6B6B;border:1px solid rgba(255,90,90,.2)}
+.tag-teal{background:rgba(0,212,200,.1);color:var(--teal);border:1px solid rgba(0,212,200,.2)}
+.tag-gold{background:rgba(255,209,102,.1);color:var(--gold);border:1px solid rgba(255,209,102,.2)}
+.tag-purple{background:rgba(160,100,255,.1);color:var(--purple);border:1px solid rgba(160,100,255,.2)}
+.post-title{font-size:1.05rem;font-weight:700;margin-bottom:.6rem;line-height:1.35;color:var(--white)}
+.post-excerpt{font-size:.83rem;color:var(--slate);line-height:1.7;margin-bottom:1.2rem}
+.post-meta{font-size:.73rem;color:var(--slate);display:flex;gap:1rem}
+.post-read-more{display:inline-flex;align-items:center;gap:.4rem;margin-top:1rem;font-size:.8rem;font-weight:600;color:var(--teal);transition:gap .2s}
+.post-card:hover .post-read-more{gap:.7rem}
+.post-visual{background:linear-gradient(135deg,rgba(0,212,200,.08),rgba(160,100,255,.08));border:1px solid var(--border);border-radius:12px;display:flex;align-items:center;justify-content:center;min-height:180px;font-size:4rem}
+
+/* WHY SECTION */
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem}
+.why-card{padding:2rem;background:var(--card);border:1px solid var(--border);border-radius:16px;transition:transform .25s,border-color .25s}
+.why-card:hover{transform:translateY(-4px);border-color:rgba(0,212,200,.3)}
+.why-icon{font-size:2.2rem;margin-bottom:1rem}
+.why-title{font-size:1rem;font-weight:700;margin-bottom:.5rem}
+.why-desc{font-size:.83rem;color:var(--slate);line-height:1.7}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:5rem;align-items:center}
+.about-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:2.5rem;background-image:radial-gradient(circle at top right,rgba(0,212,200,.06),transparent 60%)}
+.about-avatar{width:90px;height:90px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:2.2rem;margin-bottom:1.3rem;box-shadow:0 0 0 4px rgba(0,212,200,.15),0 0 40px rgba(0,212,200,.1)}
+.about-name{font-size:1.4rem;font-weight:800;margin-bottom:.2rem}
+.about-role{font-size:.78rem;color:var(--teal);margin-bottom:1.3rem;font-family:'JetBrains Mono',monospace}
+.about-bio{font-size:.85rem;color:var(--slate);line-height:1.7}
+.about-list{list-style:none;display:flex;flex-direction:column;gap:.8rem;margin-top:1.5rem}
+.about-list li{display:flex;align-items:flex-start;gap:.8rem;font-size:.9rem;color:var(--slate);line-height:1.6}
+.about-list li::before{content:'▸';color:var(--teal);flex-shrink:0;font-size:.8rem;margin-top:.2rem}
+
+/* SERVICES */
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.service-card{padding:2rem;background:var(--card);border:1px solid var(--border);border-radius:16px;transition:transform .25s,border-color .25s,box-shadow .25s}
+.service-card:hover{transform:translateY(-4px);border-color:rgba(0,212,200,.4);box-shadow:0 12px 40px rgba(0,212,200,.08)}
+.service-icon{width:60px;height:60px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin-bottom:1.3rem;background:var(--grad);box-shadow:0 4px 20px rgba(0,212,200,.2)}
+.service-title{font-size:1.05rem;font-weight:700;margin-bottom:.6rem}
+.service-desc{font-size:.83rem;color:var(--slate);line-height:1.7;margin-bottom:1.3rem}
+.service-link{display:inline-flex;align-items:center;gap:.4rem;font-size:.82rem;font-weight:700;color:var(--teal);transition:gap .2s}
+.service-card:hover .service-link{gap:.7rem}
+
+/* TESTIMONIALS */
+.testimonials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem}
+.testi-card{padding:1.8rem;background:var(--card);border:1px solid var(--border);border-radius:16px;transition:transform .25s,border-color .25s}
+.testi-card:hover{transform:translateY(-3px);border-color:rgba(0,212,200,.3)}
+.testi-stars{color:var(--gold);font-size:1rem;margin-bottom:1rem;letter-spacing:2px}
+.testi-text{font-size:.88rem;color:var(--slate);line-height:1.75;margin-bottom:1.4rem;font-style:italic}
+.testi-author{display:flex;align-items:center;gap:.8rem}
+.testi-avatar{width:38px;height:38px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.testi-name{font-size:.85rem;font-weight:700}
+.testi-loc{font-size:.72rem;color:var(--slate)}
+
+/* FAQ */
+.faq-list{display:flex;flex-direction:column;gap:1rem;margin-top:3rem;max-width:760px}
+.faq-item{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:border-color .2s}
+.faq-item.open{border-color:rgba(0,212,200,.3)}
+.faq-q{display:flex;align-items:center;justify-content:space-between;padding:1.3rem 1.6rem;cursor:pointer;font-weight:600;font-size:.95rem;gap:1rem}
+.faq-icon{font-size:1.1rem;color:var(--teal);transition:transform .3s;flex-shrink:0}
+.faq-item.open .faq-icon{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease,padding .3s}
+.faq-item.open .faq-a{max-height:300px;padding:0 1.6rem 1.3rem}
+.faq-a p{font-size:.88rem;color:var(--slate);line-height:1.75}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;margin-top:3rem}
+.contact-info{display:flex;flex-direction:column;gap:1.5rem}
+.contact-item{display:flex;align-items:center;gap:1rem;padding:1.2rem 1.5rem;background:var(--card);border:1px solid var(--border);border-radius:12px;transition:border-color .2s}
+.contact-item:hover{border-color:rgba(0,212,200,.3)}
+.contact-icon{font-size:1.4rem;width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:rgba(0,212,200,.1);border-radius:10px;flex-shrink:0}
+.contact-label{font-size:.72rem;color:var(--slate);margin-bottom:.2rem;text-transform:uppercase;letter-spacing:.06em;font-family:'JetBrains Mono',monospace}
+.contact-val{font-size:.9rem;font-weight:600;color:var(--white)}
+.contact-form{display:flex;flex-direction:column;gap:1rem}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form-input,.form-textarea{background:rgba(255,255,255,.04);border:1px solid var(--border2);border-radius:10px;padding:.85rem 1.2rem;color:var(--white);font-family:'Inter',sans-serif;font-size:.9rem;outline:none;transition:border-color .2s,background .2s;width:100%}
+.form-input:focus,.form-textarea:focus{border-color:var(--teal);background:rgba(0,212,200,.04)}
+.form-input::placeholder,.form-textarea::placeholder{color:var(--slate)}
+.form-textarea{min-height:130px;resize:vertical}
+.form-submit{background:var(--grad);color:#fff;border:none;padding:.9rem 2rem;border-radius:10px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:.95rem;cursor:pointer;transition:transform .2s,box-shadow .2s;box-shadow:0 4px 24px rgba(0,212,200,.25);width:100%}
+.form-submit:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(0,212,200,.4)}
+
+/* NEWSLETTER */
+.newsletter-box{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:3.5rem;display:flex;align-items:center;justify-content:space-between;gap:3rem;position:relative;overflow:hidden;background-image:radial-gradient(circle at top right,rgba(0,212,200,.06),transparent 50%),radial-gradient(circle at bottom left,rgba(160,100,255,.06),transparent 50%)}
+.newsletter-title{font-size:1.7rem;font-weight:800;margin-bottom:.6rem}
+.newsletter-sub{font-size:.88rem;color:var(--slate);line-height:1.7}
+.newsletter-form{display:flex;gap:.8rem;flex-shrink:0}
+.newsletter-input{background:rgba(255,255,255,.05);border:1px solid var(--border2);border-radius:10px;padding:.85rem 1.3rem;color:var(--white);font-family:'Inter',sans-serif;font-size:.9rem;width:250px;outline:none;transition:border-color .2s,background .2s}
+.newsletter-input:focus{border-color:var(--teal);background:rgba(0,212,200,.04)}
+.newsletter-input::placeholder{color:var(--slate)}
+
+/* MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;z-index:500;background:rgba(3,6,20,.92);backdrop-filter:blur(12px);overflow-y:auto;padding:2rem 1rem}
+.modal-overlay.open{display:block}
+.modal-box{max-width:740px;margin:0 auto;background:var(--card2);border:1px solid var(--border2);border-radius:20px;padding:3rem;position:relative;box-shadow:0 40px 120px rgba(0,0,0,.6),0 0 0 1px rgba(0,212,200,.05);animation:modalIn .3s ease}
+@keyframes modalIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.modal-close{position:absolute;top:1.3rem;right:1.3rem;background:rgba(255,255,255,.05);border:1px solid var(--border);color:var(--slate);border-radius:8px;padding:.4rem .9rem;cursor:pointer;font-size:.8rem;font-family:'Inter',sans-serif;transition:background .2s,color .2s}
+.modal-close:hover{background:rgba(255,90,90,.1);color:#FF6B6B;border-color:rgba(255,90,90,.3)}
+.modal-article h3{font-family:'Space Grotesk',sans-serif;font-size:1.05rem;font-weight:700;color:var(--white);margin:1.5rem 0 .5rem}
+.modal-article p{font-size:.93rem;color:#B0BBCF;line-height:1.85;margin-bottom:1rem}
+.modal-article ul{padding-left:1.5rem;margin-bottom:1rem}
+.modal-article ul li{font-size:.93rem;color:#B0BBCF;line-height:1.8;margin-bottom:.3rem}
+.modal-article strong{color:var(--white)}
+.modal-callout{margin-top:1.5rem;padding:1.1rem 1.3rem;background:rgba(0,212,200,.06);border-left:3px solid var(--teal);border-radius:0 8px 8px 0;font-size:.88rem;color:#B0BBCF;line-height:1.7}
+.modal-footer{margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--border);display:flex;gap:1.2rem;flex-wrap:wrap}
+.modal-footer a{font-size:.82rem;font-weight:600;color:var(--teal);display:flex;align-items:center;gap:.4rem}
+
+/* FOOTER */
+footer{background:rgba(6,11,34,.95);border-top:1px solid var(--border);padding:3rem 5% 2rem;position:relative;z-index:1}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:3rem;max-width:1200px;margin:0 auto;padding-bottom:2rem;border-bottom:1px solid var(--border)}
+.footer-brand p{font-size:.83rem;color:var(--slate);line-height:1.7;margin-top:.8rem;max-width:30ch}
+.footer-logo{font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:1.1rem;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.footer-col h4{font-size:.8rem;font-weight:700;color:var(--white);margin-bottom:1rem;text-transform:uppercase;letter-spacing:.08em}
+.footer-col a{display:block;font-size:.83rem;color:var(--slate);margin-bottom:.6rem;transition:color .2s}
+.footer-col a:hover{color:var(--teal)}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;max-width:1200px;margin:1.5rem auto 0;flex-wrap:wrap;gap:1rem}
+.footer-copy{font-size:.78rem;color:var(--slate)}
+.footer-social{display:flex;gap:1rem}
+.footer-social a{width:34px;height:34px;border-radius:8px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.9rem;color:var(--slate);transition:border-color .2s,color .2s,background .2s}
+.footer-social a:hover{border-color:var(--teal);color:var(--teal);background:rgba(0,212,200,.06)}
+
+/* ORBS */
+.orb{position:absolute;border-radius:50%;pointer-events:none;filter:blur(80px);z-index:0}
+.orb-1{width:500px;height:500px;background:rgba(0,212,200,.06);top:-100px;right:-100px}
+.orb-2{width:400px;height:400px;background:rgba(160,100,255,.05);bottom:-50px;left:-80px}
+
+/* FADE IN */
+.fade-in{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+
+/* TOAST */
+.toast{position:fixed;bottom:2rem;right:2rem;background:var(--card2);border:1px solid rgba(40,200,64,.3);border-radius:12px;padding:1rem 1.5rem;z-index:999;display:flex;align-items:center;gap:.8rem;font-size:.88rem;box-shadow:0 8px 32px rgba(0,0,0,.4);transform:translateY(100px);opacity:0;transition:all .4s cubic-bezier(.34,1.56,.64,1)}
+.toast.show{transform:translateY(0);opacity:1}
+.toast-icon{font-size:1.2rem}
+
+/* RESPONSIVE */
+@media(max-width:1000px){
+  .hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}
+  .terminal,.post-visual{display:none}
+  .post-card-featured{grid-column:span 1;grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  .posts-grid,.services-grid,.why-grid,.testimonials-grid{grid-template-columns:1fr}
+  .stats-bar{flex-direction:column}
+  .stat-item{border-right:none;border-bottom:1px solid var(--border);padding:1.5rem}
+  .stat-item:last-child{border-bottom:none}
+  .newsletter-box{flex-direction:column;text-align:center}
+  .newsletter-form{flex-direction:column;width:100%}
+  .newsletter-input{width:100%}
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .form-row{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<canvas id="particle-canvas"></canvas>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span class="toast-icon">✅</span>
+  <span id="toast-msg">Message sent!</span>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">CyberSafe<span style="font-weight:400;opacity:.6">Africa</span></div>
+  <div class="nav-links">
+    <a href="#topics">Articles</a>
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact">Contact</a>
+    <a href="#newsletter" class="nav-cta">Subscribe Free</a>
+  </div>
+  <div class="hamburger" onclick="toggleMenu()" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#topics" onclick="toggleMenu()">Articles</a>
+  <a href="#services" onclick="toggleMenu()">Services</a>
+  <a href="#about" onclick="toggleMenu()">About</a>
+  <a href="#faq" onclick="toggleMenu()">FAQ</a>
+  <a href="#contact" onclick="toggleMenu()">Contact</a>
+  <a href="#newsletter" onclick="toggleMenu()">Subscribe Free</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="hero-grid">
+    <div>
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        Digital Security for East Africa
+      </div>
+      <h1 class="hero-title">
+        Stay <span class="gradient-text">safe</span><br>in a connected<br>Africa.
+      </h1>
+      <p class="hero-sub">Practical cybersecurity guides, digital scam alerts, and privacy tips — written for everyday Kenyans, not Silicon Valley engineers.</p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="document.getElementById('topics').scrollIntoView({behavior:'smooth'})">Read the Guides</button>
+        <button class="btn-ghost" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Hire Joyce</button>
+      </div>
+    </div>
+    <div class="terminal">
+      <div class="terminal-bar">
+        <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+        <div class="terminal-title">security-check.sh</div>
+      </div>
+      <div class="terminal-body" id="terminal-body">
+        <div class="t-line"><span class="t-prompt">joyce</span><span style="color:var(--slate)">@</span><span class="t-path">cybersafe-africa</span><span style="color:var(--slate)">:~$</span>&nbsp;<span class="t-cmd">run security-check --verbose</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item"><div class="stat-num" data-target="48">0</div><div class="stat-label">Million East Africans online</div></div>
+  <div class="stat-item"><div class="stat-num" data-target="60" data-suffix="%">0</div><div class="stat-label">lack basic cyber hygiene</div></div>
+  <div class="stat-item"><div class="stat-num" data-prefix="KES " data-target="29" data-suffix="B">0</div><div class="stat-label">lost to cybercrime in Kenya (2023)</div></div>
+  <div class="stat-item"><div class="stat-num">Free</div><div class="stat-label">all guides on this site</div></div>
+</div>
+
+<!-- WHY SECTION -->
+<section class="section-wrap" style="background:rgba(13,21,53,.3)">
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="fade-in" style="text-align:center;max-width:600px;margin:0 auto">
+      <div class="section-label" style="justify-content:center">Why CyberSafe Africa</div>
+      <h2 class="section-title">Built for how Kenyans actually use the internet</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card fade-in">
+        <div class="why-icon">🇰🇪</div>
+        <div class="why-title">Kenya-Specific Threats</div>
+        <p class="why-desc">M-PESA scams, fake Safaricom messages, SIM-swap fraud — we cover threats that actually happen here, not just in the US or Europe.</p>
+      </div>
+      <div class="why-card fade-in">
+        <div class="why-icon">🗣️</div>
+        <div class="why-title">Plain Language</div>
+        <p class="why-desc">No technical jargon. Every guide is written so your mum, your employee, or your neighbour can understand and act on it immediately.</p>
+      </div>
+      <div class="why-card fade-in">
+        <div class="why-icon">🔓</div>
+        <div class="why-title">Always Free</div>
+        <p class="why-desc">Every article, guide, and tip on this site is completely free. Security knowledge should be accessible to everyone — not locked behind a paywall.</p>
+      </div>
+      <div class="why-card fade-in">
+        <div class="why-icon">⚡</div>
+        <div class="why-title">Actionable Steps</div>
+        <p class="why-desc">Each guide ends with clear steps you can take right now — not vague advice like "be careful online."</p>
+      </div>
+      <div class="why-card fade-in">
+        <div class="why-icon">📱</div>
+        <div class="why-title">Mobile-First</div>
+        <p class="why-desc">Most Kenyans access the internet on a phone. All our guides are written with mobile users in mind — because that's where the real risks are.</p>
+      </div>
+      <div class="why-card fade-in">
+        <div class="why-icon">🎓</div>
+        <div class="why-title">Expert-Backed</div>
+        <p class="why-desc">Written by Joyce Mwangi, a cybersecurity graduate based in Nairobi — so you're getting advice from someone who actually studied this.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOPICS -->
+<section class="section-wrap" id="topics">
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="fade-in">
+      <div class="section-label">Guides & Articles</div>
+      <h2 class="section-title">What you need to know</h2>
+      <p class="section-sub" style="margin-bottom:3rem">No jargon. No scare tactics. Just clear, actionable steps to protect yourself online.</p>
+    </div>
+    <div class="posts-grid" id="posts-container"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section-wrap" id="about" style="background:rgba(13,21,53,.3)">
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="about-grid">
+      <div class="about-card fade-in">
+        <div class="about-avatar">👩🏾‍💻</div>
+        <div class="about-name">Joyce Mwangi</div>
+        <div class="about-role">// cybersecurity · web design · educator</div>
+        <p class="about-bio">Based in Nairobi, Kenya. I turn complex security concepts into practical guides that ordinary people can actually use — because staying safe online shouldn't require a degree.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.5rem" id="skills-chips"></div>
+      </div>
+      <div class="fade-in">
+        <div class="section-label">About this site</div>
+        <h2 class="section-title">Security knowledge shouldn't be gatekept.</h2>
+        <p class="section-sub">Most cybersecurity content is written for engineers in Silicon Valley. CyberSafe Africa is written for someone using M-PESA, shopping on Kilimall, or running a business WhatsApp — because that's most of us.</p>
+        <ul class="about-list">
+          <li>Guides written in plain English (and sometimes Swahili)</li>
+          <li>Focused on threats common in East Africa — not just Western case studies</li>
+          <li>No ads, no paywalls — funded by freelance web design work</li>
+          <li>New article every two weeks, newsletter every month</li>
+          <li>BSc Cyber Security graduate with hands-on web design experience</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section-wrap" id="services">
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="fade-in">
+      <div class="section-label">Work With Me</div>
+      <h2 class="section-title">Services I offer</h2>
+      <p class="section-sub" style="margin-bottom:3rem">Beyond the blog — hire me directly for your business or project.</p>
+    </div>
+    <div class="services-grid" id="services-container"></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section-wrap" style="background:rgba(13,21,53,.3)">
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="fade-in" style="text-align:center;max-width:600px;margin:0 auto">
+      <div class="section-label" style="justify-content:center">Testimonials</div>
+      <h2 class="section-title">What people are saying</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testi-card fade-in">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Joyce's guide on M-PESA scams literally saved me KES 12,000. I almost sent money to a fraudster before I remembered her three-second check. This site should be mandatory reading."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">🙋🏾</div>
+          <div><div class="testi-name">Amina K.</div><div class="testi-loc">Westlands, Nairobi</div></div>
+        </div>
+      </div>
+      <div class="testi-card fade-in">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Joyce built our company website from scratch in 5 days. Professional, responsive, and exactly what we asked for. The WhatsApp contact button alone brought us 3 new clients in the first week."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">👨🏾‍💼</div>
+          <div><div class="testi-name">Brian O.</div><div class="testi-loc">CBD, Nairobi</div></div>
+        </div>
+      </div>
+      <div class="testi-card fade-in">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"We hired Joyce to train our 12-person team on digital safety. She explained everything clearly, no jargon at all. Within a week, three staff members had already enabled 2FA they didn't know existed."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">👩🏽‍💼</div>
+          <div><div class="testi-name">Grace M.</div><div class="testi-loc">Kilimani, Nairobi</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section-wrap" id="faq">
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="fade-in">
+      <div class="section-label">FAQ</div>
+      <h2 class="section-title">Frequently asked questions</h2>
+      <p class="section-sub">Everything you need to know about working with Joyce or using this site.</p>
+    </div>
+    <div class="faq-list" id="faq-container"></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section-wrap" id="contact" style="background:rgba(13,21,53,.3)">
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="fade-in">
+      <div class="section-label">Get In Touch</div>
+      <h2 class="section-title">Let's work together</h2>
+      <p class="section-sub">Have a project in mind or a security question? Send a message and Joyce will get back to you within 24 hours.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info fade-in">
+        <a href="mailto:joymwangi941@gmail.com" class="contact-item">
+          <div class="contact-icon">📧</div>
+          <div><div class="contact-label">Email</div><div class="contact-val">joymwangi941@gmail.com</div></div>
+        </a>
+        <a href="tel:+254743019777" class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div><div class="contact-label">Phone / WhatsApp</div><div class="contact-val">0743 019 777</div></div>
+        </a>
+        <a href="https://wa.me/254743019777" target="_blank" class="contact-item">
+          <div class="contact-icon">💬</div>
+          <div><div class="contact-label">WhatsApp</div><div class="contact-val">Chat with Joyce directly</div></div>
+        </a>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div><div class="contact-label">Location</div><div class="contact-val">Nairobi, Kenya</div></div>
+        </div>
+      </div>
+      <div class="fade-in">
+        <div class="contact-form">
+          <div class="form-row">
+            <input class="form-input" type="text" id="contact-name" placeholder="Your name"/>
+            <input class="form-input" type="email" id="contact-email" placeholder="your@email.com"/>
+          </div>
+          <input class="form-input" type="text" id="contact-subject" placeholder="Subject (e.g. Website quote, Security audit)"/>
+          <textarea class="form-textarea" id="contact-message" placeholder="Tell Joyce about your project or question..."></textarea>
+          <button class="form-submit" onclick="handleContact()">Send via WhatsApp 💬</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="section-wrap" id="newsletter">
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="newsletter-box fade-in">
+      <div>
+        <div class="section-label">Monthly Newsletter</div>
+        <div class="newsletter-title">The CyberSafe Digest</div>
+        <p class="newsletter-sub">One email a month. New scams circulating in Kenya, one practical tip, one tool worth knowing. No spam — ever.</p>
+      </div>
+      <div class="newsletter-form">
+        <input class="newsletter-input" type="email" id="email-input" placeholder="your@email.com"/>
+        <button class="btn-primary" id="subscribe-btn" onclick="handleSubscribe()">Subscribe</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CELEBRATION RIBBON -->
+<div id="celebrate-overlay" style="display:none;position:fixed;inset:0;z-index:600;pointer-events:none;">
+  <canvas id="confetti-canvas" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;"></canvas>
+  <div id="celebrate-card" style="
+    position:absolute;top:50%;left:50%;transform:translate(-50%,-60px);opacity:0;
+    background:linear-gradient(135deg,#0A1F5C,#0D2B7A,#1040A0);
+    border:2px solid rgba(100,180,255,.4);border-radius:24px;
+    padding:3rem 3.5rem;text-align:center;max-width:440px;width:90%;
+    box-shadow:0 0 60px rgba(50,130,255,.3),0 20px 60px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.1);
+    pointer-events:all;transition:all .5s cubic-bezier(.34,1.56,.64,1);
+  ">
+    <div style="font-size:3rem;margin-bottom:1rem;animation:bounce 1s infinite alternate">🎉</div>
+    <div style="font-size:1.5rem;font-weight:800;font-family:'Space Grotesk',sans-serif;color:#fff;margin-bottom:.5rem">Welcome to the family!</div>
+    <div style="font-size:.9rem;color:rgba(180,210,255,.8);line-height:1.7;margin-bottom:1.8rem">You're now part of <strong style="color:#60C8FF">CyberSafe Africa</strong>. 🔒<br>Check your inbox for a welcome email from Joyce.</div>
+    <div style="display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;margin-bottom:1.5rem">
+      <span style="font-size:.75rem;padding:.4rem 1rem;background:rgba(100,180,255,.15);border:1px solid rgba(100,180,255,.3);border-radius:100px;color:#90CAFF">✔ Monthly scam alerts</span>
+      <span style="font-size:.75rem;padding:.4rem 1rem;background:rgba(100,180,255,.15);border:1px solid rgba(100,180,255,.3);border-radius:100px;color:#90CAFF">✔ Free security tips</span>
+      <span style="font-size:.75rem;padding:.4rem 1rem;background:rgba(100,180,255,.15);border:1px solid rgba(100,180,255,.3);border-radius:100px;color:#90CAFF">✔ No spam, ever</span>
+    </div>
+    <button onclick="closeCelebrate()" style="
+      background:linear-gradient(135deg,#00D4C8,#A064FF);color:#fff;border:none;
+      padding:.75rem 2rem;border-radius:10px;font-family:'Space Grotesk',sans-serif;
+      font-weight:700;font-size:.9rem;cursor:pointer;
+      box-shadow:0 4px 20px rgba(0,212,200,.3);transition:transform .2s
+    " onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''">
+      Let's go! 🚀
+    </button>
+  </div>
+</div>
+<style>
+@keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-8px)}}
+#celebrate-overlay.show{pointer-events:all}
+#celebrate-overlay.show #celebrate-card{opacity:1;transform:translate(-50%,-50%)}
+</style>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo">CyberSafeAfrica</div>
+      <p>Practical digital safety guides for everyday East Africans. Free, always.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="#topics">Articles</a>
+      <a href="#services">Services</a>
+      <a href="#about">About Joyce</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <a href="mailto:joymwangi941@gmail.com">joymwangi941@gmail.com</a>
+      <a href="tel:+254743019777">0743 019 777</a>
+      <a href="https://wa.me/254743019777" target="_blank">WhatsApp Joyce</a>
+      <a href="#">Nairobi, Kenya</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 Joyce Mwangi · CyberSafe Africa · All rights reserved</p>
+    <div class="footer-social">
+      <a href="#" title="Twitter">𝕏</a>
+      <a href="#" title="LinkedIn">in</a>
+      <a href="mailto:joymwangi941@gmail.com" title="Email">✉</a>
+      <a href="https://wa.me/254743019777" target="_blank" title="WhatsApp">📱</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ARTICLE MODAL -->
+<div class="modal-overlay" id="article-modal" onclick="handleModalClick(event)">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeArticle()">✕ Close</button>
+    <div id="article-content"></div>
+  </div>
+</div>
+
+<!-- EmailJS -->
+<script>
+  const EMAILJS_PUBLIC_KEY     = 'A0e_8yIIiGqDv555X';
+  const EMAILJS_SERVICE_ID     = 'service_0k02sb9';
+  const EMAILJS_TEMPLATE_JOYCE = 'template_u1oswpg';
+  const EMAILJS_TEMPLATE_SUB   = 'template_u1oswpg';
+  emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+</script>
+
+<!-- React App -->
+<script type="text/babel">
+const { useState, useEffect } = React;
+
+const posts = [
+  { id:'mpesa', featured:true, tag:'⚠ Scam Alert', tagClass:'tag-red', emoji:'📲',
+    title:'The M-PESA Reversal Scam: How It Works and How to Spot It',
+    excerpt:"Fraudsters send fake 'wrong transfer' messages to trick you into sending money back. Here's the exact script they use — and the three-second check that saves you.",
+    date:'Sep 2026', read:'4 min read' },
+  { id:'wifi', tag:'Privacy', tagClass:'tag-teal', emoji:'📡',
+    title:'Public Wi-Fi in Nairobi Is a Trap — Here\'s What Hackers See',
+    excerpt:"Public hotspots in Nairobi's malls and cafés are convenient — and dangerous. What attackers can see when you connect without a VPN.",
+    date:'Aug 2026', read:'5 min read' },
+  { id:'passwords', tag:'Passwords', tagClass:'tag-gold', emoji:'🔐',
+    title:"One Password for Everything? Here's What That Costs You",
+    excerpt:"The real risk of reusing passwords across WhatsApp, email, and your bank — and the free tool that fixes it in 10 minutes.",
+    date:'Aug 2026', read:'3 min read' },
+  { id:'2fa', tag:'Beginner', tagClass:'tag-purple', emoji:'🛡️',
+    title:'Double-Lock Your Accounts: The 2-Minute Security Trick Everyone Should Know',
+    excerpt:"If you can only do one thing to secure your accounts, it's this. A plain-English guide you can actually forward to family.",
+    date:'Jul 2026', read:'3 min read' },
+];
+
+const services = [
+  { icon:'🌐', title:'Website Design & Development',
+    desc:'Clean, responsive websites built from scratch. Perfect for small businesses and startups in Kenya who need a powerful online presence fast.',
+    link:'Get a quote', href:'https://wa.me/254743019777?text=Hi%20Joyce!%20I%27d%20like%20to%20get%20a%20quote%20for%20website%20design%20and%20development.' },
+  { icon:'🔒', title:'Cybersecurity Consultation',
+    desc:'Security audit for your business or personal accounts. I check your email, social media, website, and payments for vulnerabilities — and fix them.',
+    link:'Book a session', href:'https://wa.me/254743019777?text=Hi%20Joyce!%20I%27d%20like%20to%20book%20a%20cybersecurity%20consultation%20session.' },
+  { icon:'🎓', title:'Digital Safety Training',
+    desc:'1-on-1 or group sessions teaching staff or family how to stay safe online — covering scams, passwords, phishing, and M-PESA fraud. In-person or via Zoom.',
+    link:'Enquire now', href:'https://wa.me/254743019777?text=Hi%20Joyce!%20I%27d%20like%20to%20enquire%20about%20your%20digital%20safety%20training%20sessions.' },
+];
+
+const faqs = [
+  { q:'How much does a website cost?', a:'Website pricing depends on the scope — a basic business site starts from KES 8,000. Larger sites with custom features are quoted individually. Message Joyce on WhatsApp for a free quote.' },
+  { q:'How long does it take to build a website?', a:'A standard business website takes 3–7 days. More complex sites with e-commerce or custom features take 1–2 weeks. Joyce will give you a clear timeline before starting.' },
+  { q:'Is the cybersecurity training available outside Nairobi?', a:'Yes! Training sessions can be done via Zoom for individuals or teams anywhere in Kenya or East Africa. In-person sessions are available within Nairobi.' },
+  { q:'Are all the guides on this site really free?', a:'Yes, completely free. No paywall, no subscription required to read the articles. The site is funded by Joyce\'s freelance web design and consulting work.' },
+  { q:'Can you help if I\'ve already been scammed online?', a:'Yes. Book a consultation session and Joyce will help you secure your accounts, report the incident to the right authorities, and prevent it from happening again.' },
+  { q:'Do you build WordPress websites?', a:'Yes — Joyce builds sites on WordPress, as well as custom HTML/CSS/JavaScript sites depending on your needs and budget.' },
+];
+
+const skills = ['Cybersecurity','Web Design','Digital Safety','Nairobi, KE'];
+
+function PostCard({ post }) {
+  return (
+    <div className={`card post-card ${post.featured ? 'post-card-featured' : ''}`} onClick={() => window.openArticle(post.id)}>
+      {post.featured ? (<>
+        <div>
+          <span className={`post-tag ${post.tagClass}`}>{post.tag}</span>
+          <h3 className="post-title">{post.title}</h3>
+          <p className="post-excerpt">{post.excerpt}</p>
+          <div className="post-meta"><span>📅 {post.date}</span><span>⏱ {post.read}</span></div>
+          <div className="post-read-more">Read article <span>→</span></div>
+        </div>
+        <div className="post-visual">{post.emoji}</div>
+      </>) : (<>
+        <span className={`post-tag ${post.tagClass}`}>{post.tag}</span>
+        <h3 className="post-title">{post.title}</h3>
+        <p className="post-excerpt">{post.excerpt}</p>
+        <div className="post-meta"><span>📅 {post.date}</span><span>⏱ {post.read}</span></div>
+        <div className="post-read-more">Read article <span>→</span></div>
+      </>)}
+    </div>
+  );
+}
+
+function ServiceCard({ s }) {
+  return (
+    <div className="service-card">
+      <div className="service-icon">{s.icon}</div>
+      <h3 className="service-title">{s.title}</h3>
+      <p className="service-desc">{s.desc}</p>
+      <a href={s.href} target="_blank" className="service-link">{s.link} <span>→</span></a>
+    </div>
+  );
+}
+
+function FAQItem({ faq, index }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className={`faq-item ${open ? 'open' : ''}`}>
+      <div className="faq-q" onClick={() => setOpen(!open)}>
+        {faq.q}
+        <span className="faq-icon">+</span>
+      </div>
+      <div className="faq-a"><p>{faq.a}</p></div>
+    </div>
+  );
+}
+
+function App() {
+  useEffect(() => {
+    ReactDOM.render(posts.map(p => <PostCard key={p.id} post={p}/>), document.getElementById('posts-container'));
+    ReactDOM.render(services.map(s => <ServiceCard key={s.title} s={s}/>), document.getElementById('services-container'));
+    ReactDOM.render(faqs.map((f,i) => <FAQItem key={i} faq={f} index={i}/>), document.getElementById('faq-container'));
+    ReactDOM.render(
+      skills.map(s => <span key={s} style={{fontSize:'.72rem',fontWeight:600,padding:'.3rem .8rem',border:'1px solid rgba(0,212,200,.2)',borderRadius:'100px',color:'var(--slate)',background:'rgba(0,212,200,.04)',display:'inline-block'}}>{s}</span>),
+      document.getElementById('skills-chips')
+    );
+  }, []);
+  return null;
+}
+
+ReactDOM.render(<App/>, document.createElement('div'));
+</script>
+
+<script>
+// NAV SCROLL
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled',scrollY>50);
+});
+
+// MOBILE MENU
+function toggleMenu(){
+  document.getElementById('mobile-menu').classList.toggle('open');
+}
+
+// COUNTER ANIMATION
+function animateCounter(el){
+  const target=+el.dataset.target, prefix=el.dataset.prefix||'', suffix=el.dataset.suffix||'M+';
+  let current=0; const step=target/60;
+  const t=setInterval(()=>{
+    current=Math.min(current+step,target);
+    el.textContent=prefix+Math.floor(current)+suffix;
+    if(current>=target)clearInterval(t);
+  },20);
+}
+const counterObserver=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){animateCounter(e.target);counterObserver.unobserve(e.target);}});
+},{threshold:.5});
+document.querySelectorAll('.stat-num[data-target]').forEach(el=>counterObserver.observe(el));
+
+// TERMINAL TYPEWRITER
+const termLines=[
+  {cls:'t-out',text:'Initialising security scan...'},
+  {cls:'t-ok',text:'✔  Password strength ............ Strong'},
+  {cls:'t-ok',text:'✔  2FA enabled .................. Yes'},
+  {cls:'t-warn',text:'⚠  Public Wi-Fi detected ........ Use VPN'},
+  {cls:'t-ok',text:'✔  Phishing filter .............. Active'},
+  {cls:'t-warn',text:'⚠  M-PESA PIN shared ............ Never do this'},
+  {cls:'t-ok',text:'✔  HTTPS enforced ............... Yes'},
+  {cls:'t-out',text:''},
+  {cls:'t-ok',text:'Security score: 87/100 — Good 🟢'},
+];
+let lineIdx=0;
+function typeNextLine(){
+  if(lineIdx>=termLines.length)return;
+  const body=document.getElementById('terminal-body');
+  const l=termLines[lineIdx++];
+  const div=document.createElement('div');
+  div.className='t-line';
+  div.innerHTML=`<span class="${l.cls}">${l.text}</span>`;
+  body.appendChild(div); body.scrollTop=body.scrollHeight;
+  setTimeout(typeNextLine,lineIdx===1?400:220);
+}
+setTimeout(typeNextLine,1200);
+
+// FADE IN
+const fadeObserver=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
+},{threshold:.1});
+document.querySelectorAll('.fade-in').forEach(el=>fadeObserver.observe(el));
+
+// TOAST
+function showToast(msg, success=true){
+  const t=document.getElementById('toast');
+  document.getElementById('toast-icon') && (document.querySelector('.toast-icon').textContent = success ? '✅' : '❌');
+  document.getElementById('toast-msg').textContent=msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),4000);
+}
+
+// ARTICLE MODAL
+const articleData={
+  mpesa:{tag:'⚠ Scam Alert',tagClass:'tag-red',title:'The M-PESA Reversal Scam: How It Works and How to Spot It',date:'September 2026',read:'4 min read'},
+  wifi:{tag:'Privacy',tagClass:'tag-teal',title:'Why Free Wi-Fi at Westfield or Java Is a Risk',date:'August 2026',read:'5 min read'},
+  passwords:{tag:'Passwords',tagClass:'tag-gold',title:"One Password for Everything? Here's What That Costs You",date:'August 2026',read:'3 min read'},
+  '2fa':{tag:'Beginner',tagClass:'tag-purple',title:'Two-Factor Authentication Explained for Your Mum',date:'July 2026',read:'3 min read'}
+};
+const articleBodies={
+  mpesa:`<p>You get an M-PESA message. Someone sent you KES 5,000 by mistake. Then they call you, panicking. You feel bad. You send it back. You just got scammed.</p><h3>How it works</h3><p>The scammer uses a <strong>fake M-PESA SMS</strong> — it looks exactly like a real Safaricom message but was never actually sent to your account. Your balance never changed.</p><h3>The three-second check</h3><p>Open your M-PESA app or dial <strong>*334#</strong> and check your actual transaction history. If the money isn't in your statement — it was never there.</p><h3>What to do</h3><ul><li>Do not call back the number</li><li>Do not send any money</li><li>Report to Safaricom: call <strong>0722 000 000</strong> or text the number to <strong>456</strong></li></ul><div class="modal-callout"><strong>Rule of thumb:</strong> Safaricom will never ask you to reverse a transaction by calling you.</div>`,
+  wifi:`<p>Free Wi-Fi feels like a gift. But on a public network at Java House or Westgate, the person sitting two tables away could be reading everything you send.</p><h3>What attackers can see</h3><p>On an unencrypted public network, anyone with basic tools can intercept your traffic — passwords, websites, and messages over unencrypted apps.</p><h3>How to protect yourself</h3><ul><li><strong>Use a VPN</strong> — ProtonVPN has a free tier that works well in Kenya</li><li>Never access mobile banking on public Wi-Fi</li><li>Use your phone's data for anything sensitive</li><li>Log out of accounts when you're done</li></ul><div class="modal-callout"><strong>Simple rule:</strong> If it's free Wi-Fi, treat it like a public toilet. Use it for basics. Don't do your banking there.</div>`,
+  passwords:`<p>Using the same password for Gmail, WhatsApp, and mobile banking is one of the most dangerous things you can do online.</p><h3>Why it's a problem</h3><p>Companies get hacked all the time. Credentials leak online. Criminals try those same combos everywhere — this is called <strong>credential stuffing</strong>.</p><h3>The fix: Bitwarden</h3><p><strong>Bitwarden</strong> is free, open source, and works on Android and iOS. It generates a different strong password for every site and remembers them all.</p><ul><li>Download Bitwarden from Play Store or App Store</li><li>Create an account with a strong master password</li><li>Save passwords as you log in — no need to change everything at once</li></ul><div class="modal-callout"><strong>Priority:</strong> Change your email password first. Your email is the key to everything else.</div>`,
+  '2fa':`<p>Two-Factor Authentication (2FA) sounds technical. It isn't. Every time M-PESA asks for your PIN after you enter your phone number — that's two factors.</p><h3>What it means</h3><ul><li><strong>Something you know</strong> — your password</li><li><strong>Something you have</strong> — your phone</li></ul><p>Even if someone steals your password, they can't get in without your phone.</p><h3>How to turn it on</h3><p><strong>Gmail:</strong> Google Account → Security → 2-Step Verification → Turn On.</p><p><strong>WhatsApp:</strong> Settings → Account → Two-step verification → Enable.</p><div class="modal-callout"><strong>Start here:</strong> Turn on 2FA for Gmail today. It takes 2 minutes and is the most impactful thing you can do for your online security.</div>`
+};
+
+window.openArticle=function(id){
+  const a=articleData[id]; if(!a)return;
+  document.getElementById('article-content').innerHTML=`
+    <span class="post-tag ${a.tagClass}" style="margin-bottom:1rem">${a.tag}</span>
+    <h2 style="font-family:'Space Grotesk',sans-serif;font-size:1.7rem;font-weight:800;letter-spacing:-.02em;margin-bottom:.8rem;line-height:1.25;margin-top:.8rem">${a.title}</h2>
+    <div style="font-size:.75rem;color:var(--slate);margin-bottom:2rem;font-family:'JetBrains Mono',monospace">📅 ${a.date} &nbsp;·&nbsp; ⏱ ${a.read} &nbsp;·&nbsp; By Joyce Mwangi</div>
+    <div class="modal-article">${articleBodies[id]}</div>
+    <div class="modal-footer">
+      <a href="mailto:joymwangi941@gmail.com?subject=Question about: ${a.title}">📩 Ask Joyce a question</a>
+      <a href="https://wa.me/254743019777?text=Hi Joyce! I read your article on ${encodeURIComponent(a.title)} and have a question." target="_blank">💬 WhatsApp Joyce</a>
+    </div>`;
+  const modal=document.getElementById('article-modal');
+  modal.classList.add('open'); modal.scrollTop=0;
+  document.body.style.overflow='hidden';
+};
+window.closeArticle=function(){
+  document.getElementById('article-modal').classList.remove('open');
+  document.body.style.overflow='';
+};
+window.handleModalClick=function(e){
+  if(e.target===document.getElementById('article-modal'))closeArticle();
+};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeArticle();});
+
+// CELEBRATION RIBBON + CONFETTI
+function launchConfetti(){
+  const canvas=document.getElementById('confetti-canvas');
+  const ctx=canvas.getContext('2d');
+  canvas.width=innerWidth; canvas.height=innerHeight;
+  const pieces=[];
+  const colors=['#00D4C8','#A064FF','#FFD166','#60C8FF','#FF6B9D','#fff','#3B82F6','#60A5FA'];
+  for(let i=0;i<180;i++){
+    pieces.push({
+      x:Math.random()*canvas.width, y:-10-Math.random()*100,
+      w:Math.random()*10+4, h:Math.random()*6+3,
+      color:colors[Math.floor(Math.random()*colors.length)],
+      rot:Math.random()*360, rotV:Math.random()*6-3,
+      vx:Math.random()*3-1.5, vy:Math.random()*4+2,
+      alpha:1, shape:Math.random()>.5?'rect':'circle'
+    });
+  }
+  let frame;
+  function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    let alive=false;
+    pieces.forEach(p=>{
+      p.x+=p.vx; p.y+=p.vy; p.rot+=p.rotV; p.alpha-=.008;
+      if(p.alpha>0){alive=true;}
+      ctx.save(); ctx.globalAlpha=Math.max(0,p.alpha);
+      ctx.translate(p.x,p.y); ctx.rotate(p.rot*Math.PI/180);
+      ctx.fillStyle=p.color;
+      if(p.shape==='circle'){ctx.beginPath();ctx.arc(0,0,p.w/2,0,Math.PI*2);ctx.fill();}
+      else{ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);}
+      ctx.restore();
+    });
+    if(alive)frame=requestAnimationFrame(draw);
+    else ctx.clearRect(0,0,canvas.width,canvas.height);
+  }
+  draw();
+  return ()=>cancelAnimationFrame(frame);
+}
+
+function showCelebrate(){
+  const overlay=document.getElementById('celebrate-overlay');
+  overlay.style.display='block';
+  setTimeout(()=>overlay.classList.add('show'),10);
+  launchConfetti();
+  document.body.style.overflow='hidden';
+}
+
+window.closeCelebrate=function(){
+  const overlay=document.getElementById('celebrate-overlay');
+  overlay.classList.remove('show');
+  setTimeout(()=>{overlay.style.display='none';document.body.style.overflow='';},400);
+};
+
+// SUBSCRIBE
+window.handleSubscribe=function(){
+  const input=document.getElementById('email-input');
+  const btn=document.getElementById('subscribe-btn');
+  const val=input.value.trim();
+  if(!val||!val.includes('@')){input.style.borderColor='#FF6B6B';setTimeout(()=>input.style.borderColor='',1500);return;}
+  btn.textContent='Sending...'; btn.disabled=true; input.disabled=true;
+  const params={subscriber_email:val,to_email:'joymwangi941@gmail.com',from_name:'CyberSafe Africa',reply_to:val};
+  Promise.all([
+    emailjs.send(EMAILJS_SERVICE_ID,EMAILJS_TEMPLATE_JOYCE,params),
+    emailjs.send(EMAILJS_SERVICE_ID,EMAILJS_TEMPLATE_SUB,params)
+  ]).then(()=>{
+    btn.textContent='Subscribed ✓'; btn.style.background='#28C840'; btn.style.color='#0A0F2E';
+    input.value='';
+    showCelebrate();
+  }).catch(()=>{
+    btn.textContent='Try again'; btn.style.background='#FF6B6B';
+    btn.disabled=false; input.disabled=false;
+    showToast('Something went wrong. Please try again.', false);
+  });
+};
+
+// CONTACT FORM → WHATSAPP
+window.handleContact=function(){
+  const name=document.getElementById('contact-name').value.trim();
+  const email=document.getElementById('contact-email').value.trim();
+  const subject=document.getElementById('contact-subject').value.trim();
+  const message=document.getElementById('contact-message').value.trim();
+  if(!name||!email||!message){showToast('Please fill in all required fields.',false);return;}
+  const btn=document.querySelector('.form-submit');
+  btn.textContent='Opening WhatsApp...'; btn.disabled=true;
+  const text=`Hi Joyce! 👋\n\n*Name:* ${name}\n*Email:* ${email}\n*Subject:* ${subject||'General Enquiry'}\n\n*Message:*\n${message}`;
+  const url=`https://wa.me/254743019777?text=${encodeURIComponent(text)}`;
+  window.open(url,'_blank');
+  btn.textContent='Sent to WhatsApp ✓'; btn.style.background='#28C840'; btn.style.color='#0A0F2E';
+  document.getElementById('contact-name').value='';
+  document.getElementById('contact-email').value='';
+  document.getElementById('contact-subject').value='';
+  document.getElementById('contact-message').value='';
+  showToast('Opening WhatsApp with your message! 💬');
+  setTimeout(()=>{btn.textContent='Send Message →';btn.style.background='';btn.style.color='';btn.disabled=false;},4000);
+};
+
+// SMOOTH SCROLL
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});}
+  });
+});
+
+// PARTICLE CANVAS
+(function(){
+  const canvas=document.getElementById('particle-canvas');
+  const ctx=canvas.getContext('2d');
+  let W,H,particles=[];
+  function resize(){W=canvas.width=innerWidth;H=canvas.height=innerHeight;}
+  resize(); window.addEventListener('resize',resize);
+  class Particle{
+    constructor(){this.x=Math.random()*W;this.y=Math.random()*H;this.r=Math.random()*1.5+.3;this.vx=(Math.random()-.5)*.3;this.vy=(Math.random()-.5)*.3;this.alpha=Math.random()*.6+.1;this.color=Math.random()>.7?'#A064FF':'#00D4C8';}
+    update(){this.x+=this.vx;this.y+=this.vy;if(this.x<0)this.x=W;if(this.x>W)this.x=0;if(this.y<0)this.y=H;if(this.y>H)this.y=0;}
+    draw(){ctx.beginPath();ctx.arc(this.x,this.y,this.r,0,Math.PI*2);ctx.fillStyle=this.color;ctx.globalAlpha=this.alpha;ctx.fill();}
+  }
+  for(let i=0;i<100;i++)particles.push(new Particle());
+  function connectParticles(){
+    for(let i=0;i<particles.length;i++)for(let j=i+1;j<particles.length;j++){
+      const dx=particles[i].x-particles[j].x,dy=particles[i].y-particles[j].y,dist=Math.sqrt(dx*dx+dy*dy);
+      if(dist<120){ctx.beginPath();ctx.moveTo(particles[i].x,particles[i].y);ctx.lineTo(particles[j].x,particles[j].y);ctx.strokeStyle='#00D4C8';ctx.globalAlpha=(1-dist/120)*.06;ctx.lineWidth=.5;ctx.stroke();}
+    }
+  }
+  function animate(){ctx.clearRect(0,0,W,H);ctx.globalAlpha=1;particles.forEach(p=>{p.update();p.draw();});connectParticles();requestAnimationFrame(animate);}
+  animate();
+})();
+</script>
+</body>
+</html>
